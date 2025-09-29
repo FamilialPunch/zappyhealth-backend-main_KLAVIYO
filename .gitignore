@@ -1,0 +1,6 @@
+.env
+creds_file.txt
+.DS_Store
+celerybeat-schedule.db
+flower.*
+__pycache__

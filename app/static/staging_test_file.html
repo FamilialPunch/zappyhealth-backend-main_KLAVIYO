@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Site Data</title>
+</head>
+<body>
+    <button id="clear-data-button">Clear Site Data</button>
+</body>
+</html>
+
+<script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="b4d97283-1d52-4c67-b089-350d863f73a6";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+
+<script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", async function() {
+        // Clear local storage and session storage
+        localStorage.clear();
+        sessionStorage.clear();
+
+        // Clear all caches
+        if ('caches' in window) {
+            const cacheNames = await caches.keys();
+            for (let cacheName of cacheNames) {
+                await caches.delete(cacheName);
+            }
+        }
+
+        // Open Crisp chat
+        $crisp.push(["do", "chat:open"]);
+    });
+</script>
+
+<!-- <script type="text/javascript">
+    document.addEventListener("DOMContentLoaded", function() {
+        // Check if 'firstVisit' is not set in local storage
+        if (!localStorage.getItem('firstVisit')) {
+            // Set 'firstVisit' in local storage
+            localStorage.setItem('firstVisit', 'true');
+
+            // Wait for 10 seconds and then open the Crisp chat
+            setTimeout(function() {
+                $crisp.push(["do", "chat:open"]);
+            }, 10000);
+        }
+    });
+</script> -->
+<script>
+  document.getElementById('clear-data-button').addEventListener('click', async function() {
+    localStorage.clear();
+    sessionStorage.clear();
+    if ('caches' in window) {
+        const cacheNames = await caches.keys();
+        for (let cacheName of cacheNames) {
+            await caches.delete(cacheName);
+        }
+    }
+});
+</script>
