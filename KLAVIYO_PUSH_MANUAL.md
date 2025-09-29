@@ -25,8 +25,8 @@ This manual explains how to push ZappyHealth patient data directly to Klaviyo us
 ### **Step 1: Verify Configuration**
 Ensure your `.env` file contains:
 ```env
-KLAVIYO_API_KEY=pk_5cbb7d6934e3d397aea155f945cf7017ca
-KLAVIYO_LIST_ID=TB2WcG
+KLAVIYO_API_KEY=API_KEY_HERE
+KLAVIYO_LIST_ID=LIST_ID_HERE
 SECRET_KEY=your_secret_key_here
 ```
 
